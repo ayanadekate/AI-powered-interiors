@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Powered Interiors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease-in-out infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .upload-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 2px;
+        }
+
+        .upload-area {
+            border: 3px dashed #3498db;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .upload-area:hover::before {
+            opacity: 1;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .upload-area:hover {
+            border-color: #2980b9;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: #3498db;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .upload-subtext {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .styles-section {
+            margin-top: 30px;
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .style-option {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .style-option:hover::before {
+            left: 100%;
+        }
+
+        .style-option:hover {
+            border-color: #3498db;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
+        }
+
+        .style-option.selected {
+            border-color: #2ecc71;
+            background: linear-gradient(135deg, #d5f4e6 0%, #a8e6cf 100%);
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .style-name {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .style-description {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .transform-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transform-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .transform-button:hover::before {
+            left: 100%;
+        }
+
+        .transform-button:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .transform-button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
+        }
+
+        .image-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .image-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .image-label {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 25px;
+            display: inline-block;
+        }
+
+        .image-display {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+            background-size: 200% 100%;
+            width: 0%;
+            border-radius: 3px;
+            animation: loading-animation 2s infinite;
+        }
+
+        @keyframes loading-animation {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .features-section {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-color: #3498db;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .upload-section, .results-section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">AI Powered Interiors</div>
+            <div class="tagline">Transform Your Space with Artificial Intelligence</div>
+            <p style="color: rgba(255,255,255,0.8); margin-top: 15px;">Upload your room image and let AI redesign it in your favorite style</p>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <h2 class="section-title">Upload Your Room</h2>
+                
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">🏠</div>
+                    <div class="upload-text">Click to Upload Room Image</div>
+                    <div class="upload-subtext">Supports JPG, PNG, WebP (Max 10MB)</div>
+                    <input type="file" id="fileInput" accept="image/*" />
+                </div>
+
+                <div class="styles-section">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50; text-align: center;">Choose Your Style</h3>
+                    <div class="styles-grid">
+                        <div class="style-option" data-style="minimal">
+                            <div class="style-name">🌿 Minimal</div>
+                            <div class="style-description">Clean, simple, clutter-free</div>
+                        </div>
+                        <div class="style-option" data-style="modern">
+                            <div class="style-name">🏢 Modern</div>
+                            <div class="style-description">Sleek lines, neutral colors</div>
+                        </div>
+                        <div class="style-option" data-style="artdeco">
+                            <div class="style-name">💎 Art Deco</div>
+                            <div class="style-description">Luxury, geometric patterns</div>
+                        </div>
+                        <div class="style-option" data-style="bohemian">
+                            <div class="style-name">🌺 Bohemian</div>
+                            <div class="style-description">Eclectic, colorful, artistic</div>
+                        </div>
+                        <div class="style-option" data-style="scandinavian">
+                            <div class="style-name">🌲 Scandinavian</div>
+                            <div class="style-description">Light woods, cozy, functional</div>
+                        </div>
+                        <div class="style-option" data-style="industrial">
+                            <div class="style-name">🏭 Industrial</div>
+                            <div class="style-description">Raw materials, exposed elements</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="transform-button" id="transformBtn" disabled>
+                    ✨ Transform with AI
+                </button>
+            </div>
+
+            <div class="results-section">
+                <h2 class="section-title">AI Transformation</h2>
+                <div class="image-comparison">
+                    <div class="image-container">
+                        <div class="image-label">📷 Original</div>
+                        <div class="image-display" id="originalImage">
+                            Upload an image to see it here
+                        </div>
+                    </div>
+                    <div class="image-container">
+                        <div class="image-label">✨ AI Transformed</div>
+                        <div class="image-display" id="transformedImage">
+                            <div class="loading-container" id="loadingContainer">
+                                <div>🎨 AI is working its magic...</div>
+                                <div class="loading-bar">
+                                    <div class="loading-progress" id="loadingProgress"></div>
+                                </div>
+                                <div id="loadingText">Analyzing your space...</div>
+                            </div>
+                            <div id="transformPlaceholder">Transformed image will appear here</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2 style="text-align: center; color: white; margin-bottom: 30px; font-size: 2.5rem;">Why Choose AI Powered Interiors?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: #e74c3c;">🚀</div>
+                    <div class="feature-title">Instant Results</div>
+                    <div class="feature-description">Get your room transformation in seconds, not days</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: #f39c12;">🎨</div>
+                    <div class="feature-title">Multiple Styles</div>
+                    <div class="feature-description">Choose from 6+ professional interior design styles</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: #27ae60;">💡</div>
+                    <div class="feature-title">Smart AI</div>
+                    <div class="feature-description">AI understands room dimensions and maintains structure</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: #8e44ad;">📱</div>
+                    <div class="feature-title">Easy to Use</div>
+                    <div class="feature-description">Simple upload, select style, and transform</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedStyle = null;
+        let uploadedImage = null;
+
+        // File input handling
+        const fileInput = document.getElementById('fileInput');
+        const uploadArea = document.querySelector('.upload-area');
+        
+        // Click to upload
+        uploadArea.addEventListener('click', function() {
+            fileInput.click();
+        });
+        
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#2ecc71';
+            uploadArea.style.backgroundColor = 'rgba(46, 204, 113, 0.1)';
+        });
+        
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#3498db';
+            uploadArea.style.backgroundColor = 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)';
+        });
+        
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#3498db';
+            uploadArea.style.backgroundColor = 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileUpload(files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+        
+        function handleFileUpload(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please select a valid image file (JPG, PNG, WebP)');
+                return;
+            }
+            
+            if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                alert('File size too large. Please select an image under 10MB.');
+                return;
+            }
+            
+            uploadedImage = file;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = 'Original room image';
+                
+                const originalContainer = document.getElementById('originalImage');
+                originalContainer.innerHTML = '';
+                originalContainer.appendChild(img);
+                
+                // Reset transformed image area
+                resetTransformedImage();
+                
+                // Update upload area to show success
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">✅</div>
+                    <div class="upload-text">Image uploaded successfully!</div>
+                    <div class="upload-subtext">Click to upload a different image</div>
+                `;
+                uploadArea.style.borderColor = '#2ecc71';
+                uploadArea.style.background = 'linear-gradient(135deg, #d5f4e6 0%, #a8e6cf 100%)';
+            };
+            reader.readAsDataURL(file);
+            checkTransformReady();
+        }
+
+        function resetTransformedImage() {
+            const transformedContainer = document.getElementById('transformedImage');
+            const loadingContainer = document.getElementById('loadingContainer');
+            const transformPlaceholder = document.getElementById('transformPlaceholder');
+            
+            // Reset to initial state
+            loadingContainer.style.display = 'none';
+            transformPlaceholder.style.display = 'block';
+            transformedContainer.innerHTML = `
+                <div class="loading-container" id="loadingContainer" style="display: none;">
+                    <div>🎨 AI is working its magic...</div>
+                    <div class="loading-bar">
+                        <div class="loading-progress" id="loadingProgress"></div>
+                    </div>
+                    <div id="loadingText">Analyzing your space...</div>
+                </div>
+                <div id="transformPlaceholder">Transformed image will appear here</div>
+            `;
+        }
+
+        // Style selection
+        document.querySelectorAll('.style-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove previous selection
+                document.querySelectorAll('.style-option').forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selection to clicked option
+                this.classList.add('selected');
+                selectedStyle = this.getAttribute('data-style');
+                
+                // Reset transformed image when style changes
+                if (uploadedImage) {
+                    resetTransformedImage();
+                }
+                
+                checkTransformReady();
+            });
+        });
+
+        // Check if transform button should be enabled
+        function checkTransformReady() {
+            const transformBtn = document.getElementById('transformBtn');
+            if (uploadedImage && selectedStyle) {
+                transformBtn.disabled = false;
+                transformBtn.style.opacity = '1';
+            } else {
+                transformBtn.disabled = true;
+                transformBtn.style.opacity = '0.6';
+            }
+        }
+
+        // Transform button handling (calls backend /api/transform)
+        document.getElementById('transformBtn').addEventListener('click', async function() {
+            if (!uploadedImage || !selectedStyle) {
+                alert('Please upload an image and select a style first!');
+                return;
+            }
+
+            const transformedContainer = document.getElementById('transformedImage');
+            const loadingContainer = document.getElementById('loadingContainer');
+            const transformPlaceholder = document.getElementById('transformPlaceholder');
+            const loadingProgress = document.getElementById('loadingProgress');
+            const loadingText = document.getElementById('loadingText');
+
+            // Show loading UI
+            transformPlaceholder.style.display = 'none';
+            loadingContainer.style.display = 'flex';
+            loadingProgress.style.width = '0%';
+            loadingText.textContent = 'Uploading image...';
+
+            // Fake progress animation while awaiting server response
+            let progress = 0;
+            const progressTimer = setInterval(() => {
+                progress = Math.min(95, progress + Math.random() * 10);
+                loadingProgress.style.width = progress + '%';
+            }, 300);
+
+            try {
+                const form = new FormData();
+                form.append('image', uploadedImage);
+                form.append('style', selectedStyle);
+
+                const response = await fetch('/api/transform', {
+                    method: 'POST',
+                    body: form
+                });
+
+                if (!response.ok) {
+                    let message = 'Generation request failed';
+                    try {
+                        const err = await response.json();
+                        if (err?.error || err?.details) {
+                            message = `${err.error || message} - ${typeof err.details === 'string' ? err.details : JSON.stringify(err.details)}`;
+                        }
+                    } catch (_) {}
+                    throw new Error(message);
+                }
+
+                loadingText.textContent = 'Generating design...';
+                const data = await response.json();
+                const imageUrl = data?.imageUrl;
+                if (!imageUrl) {
+                    throw new Error('No image returned');
+                }
+
+                // Complete progress and show result
+                clearInterval(progressTimer);
+                loadingProgress.style.width = '100%';
+
+                const transformedImg = document.createElement('img');
+                transformedImg.src = imageUrl;
+                transformedImg.alt = `${selectedStyle} style transformation`;
+                transformedImg.style.width = '100%';
+                transformedImg.style.height = '100%';
+                transformedImg.style.objectFit = 'cover';
+                transformedImg.style.borderRadius = '12px';
+
+                loadingContainer.style.display = 'none';
+                transformedContainer.innerHTML = '';
+                transformedContainer.appendChild(transformedImg);
+            } catch (err) {
+                console.error(err);
+                clearInterval(progressTimer);
+                loadingContainer.style.display = 'none';
+                transformPlaceholder.style.display = 'block';
+                alert(err?.message || 'Failed to generate the design. Please try again.');
+            }
+        });
+
+        function applyStyleTransformation(ctx, canvas, style) {
+            // Create a more sophisticated AI-style transformation
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            // First pass: Analyze and segment the image
+            const segments = analyzeImageSegments(data, width, height);
+            
+            // Apply style-specific transformations based on image analysis
+            switch(style) {
+                case 'minimal':
+                    applyMinimalStyle(ctx, data, segments, width, height);
+                    break;
+                case 'modern':
+                    applyModernStyle(ctx, data, segments, width, height);
+                    break;
+                case 'artdeco':
+                    applyArtDecoStyle(ctx, data, segments, width, height);
+                    break;
+                case 'bohemian':
+                    applyBohemianStyle(ctx, data, segments, width, height);
+                    break;
+                case 'scandinavian':
+                    applyScandinavianStyle(ctx, data, segments, width, height);
+                    break;
+                case 'industrial':
+                    applyIndustrialStyle(ctx, data, segments, width, height);
+                    break;
+            }
+            
+            ctx.putImageData(imageData, 0, 0);
+            
+            // Add style-specific overlays and elements
+            addStyleElements(ctx, style, width, height);
+        }
+        
+        function analyzeImageSegments(data, width, height) {
+            const segments = {
+                walls: [],
+                furniture: [],
+                floors: [],
+                bright: [],
+                dark: []
+            };
+            
+            // Analyze image in blocks to identify different areas
+            const blockSize = 10;
+            for (let y = 0; y < height; y += blockSize) {
+                for (let x = 0; x < width; x += blockSize) {
+                    const i = (y * width + x) * 4;
+                    if (i < data.length) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        const brightness = (r + g + b) / 3;
+                        const saturation = Math.max(r, g, b) - Math.min(r, g, b);
+                        
+                        const block = { x, y, brightness, saturation, r, g, b };
+                        
+                        // Classify areas
+                        if (brightness > 150 && saturation < 50) {
+                            segments.walls.push(block);
+                        } else if (brightness < 100) {
+                            segments.furniture.push(block);
+                        } else if (y > height * 0.7) {
+                            segments.floors.push(block);
+                        }
+                        
+                        if (brightness > 128) segments.bright.push(block);
+                        else segments.dark.push(block);
+                    }
+                }
+            }
+            
+            return segments;
+        }
+        
+        function applyMinimalStyle(ctx, data, segments, width, height) {
+            // Minimal: Clean whites, remove visual clutter, enhance natural light
+            for (let i = 0; i < data.length; i += 4) {
+                const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                
+                // Brighten and desaturate for clean look
+                if (brightness > 100) {
+                    // Wall areas become cleaner whites
+                    data[i] = Math.min(255, brightness * 0.3 + data[i] * 0.7 + 40);
+                    data[i + 1] = Math.min(255, brightness * 0.3 + data[i + 1] * 0.7 + 40);
+                    data[i + 2] = Math.min(255, brightness * 0.3 + data[i + 2] * 0.7 + 45);
+                } else {
+                    // Furniture becomes more neutral
+                    const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                    data[i] = avg * 0.6 + data[i] * 0.4 + 15;
+                    data[i + 1] = avg * 0.6 + data[i + 1] * 0.4 + 15;
+                    data[i + 2] = avg * 0.6 + data[i + 2] * 0.4 + 20;
+                }
+            }
+        }
+        
+        function applyModernStyle(ctx, data, segments, width, height) {
+            // Modern: Neutral palette, clean lines, sophisticated contrast
+            for (let i = 0; i < data.length; i += 4) {
+                const y = Math.floor(i / 4 / width);
+                const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                
+                // Wall treatment
+                if (brightness > 140 && y < height * 0.6) {
+                    data[i] = Math.min(255, 245);      // Warm white walls
+                    data[i + 1] = Math.min(255, 242);  // Slight beige
+                    data[i + 2] = Math.min(255, 235);  // Creamy tone
+                }
+                // Furniture treatment
+                else if (brightness < 120 && brightness > 40) {
+                    data[i] = Math.min(255, data[i] * 0.8 + 60);     // Brown tones
+                    data[i + 1] = Math.min(255, data[i + 1] * 0.8 + 45);
+                    data[i + 2] = Math.min(255, data[i + 2] * 0.7 + 30);
+                }
+                // Accent elements
+                else if (brightness < 40) {
+                    data[i] = Math.min(255, data[i] * 1.2);
+                    data[i + 1] = Math.min(255, data[i + 1] * 1.1);
+                    data[i + 2] = Math.min(255, data[i + 2] * 1.1);
+                }
+            }
+        }
+        
+        function applyArtDecoStyle(ctx, data, segments, width, height) {
+            // Art Deco: Rich golds, deep contrasts, geometric elegance
+            for (let i = 0; i < data.length; i += 4) {
+                const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                
+                // Create luxury gold tones
+                if (brightness > 100) {
+                    data[i] = Math.min(255, data[i] * 1.4 + 40);     // Rich golds
+                    data[i + 1] = Math.min(255, data[i + 1] * 1.3 + 35);
+                    data[i + 2] = Math.max(0, data[i + 2] * 0.6 + 10);
+                } else {
+                    // Deep, rich shadows
+                    data[i] = Math.max(0, data[i] * 0.7 + 20);
+                    data[i + 1] = Math.max(0, data[i + 1] * 0.6 + 15);
+                    data[i + 2] = Math.max(0, data[i + 2] * 0.5 + 10);
+                }
+            }
+        }
+        
+        function applyBohemianStyle(ctx, data, segments, width, height) {
+            // Bohemian: Rich textures, warm earth tones, artistic flair
+            for (let i = 0; i < data.length; i += 4) {
+                const x = (i / 4) % width;
+                const y = Math.floor(i / 4 / width);
+                const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                
+                // Add warmth and saturation
+                const warmth = Math.sin(x * 0.01) * Math.cos(y * 0.01) * 20;
+                
+                data[i] = Math.min(255, data[i] * 1.3 + warmth + 25);
+                data[i + 1] = Math.min(255, data[i + 1] * 1.2 + warmth * 0.8 + 15);
+                data[i + 2] = Math.min(255, data[i + 2] * 1.1 + warmth * 0.6 + 5);
+                
+                // Add texture variation
+                if ((x + y) % 3 === 0) {
+                    data[i] = Math.min(255, data[i] + 10);
+                    data[i + 1] = Math.min(255, data[i + 1] + 5);
+                }
+            }
+        }
+        
+        function applyScandinavianStyle(ctx, data, segments, width, height) {
+            // Scandinavian: Light woods, whites, functional beauty
+            for (let i = 0; i < data.length; i += 4) {
+                const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                const y = Math.floor(i / 4 / width);
+                
+                // Bright, airy spaces
+                if (brightness > 120) {
+                    data[i] = Math.min(255, 252);      // Pure whites
+                    data[i + 1] = Math.min(255, 251);
+                    data[i + 2] = Math.min(255, 255);  // Cool white
+                }
+                // Light wood tones for furniture
+                else if (brightness > 60 && brightness < 140) {
+                    data[i] = Math.min(255, data[i] * 0.9 + 80);     // Light wood
+                    data[i + 1] = Math.min(255, data[i + 1] * 0.9 + 70);
+                    data[i + 2] = Math.min(255, data[i + 2] * 0.8 + 55);
+                }
+                // Natural accents
+                else {
+                    data[i] = Math.min(255, data[i] * 1.1 + 15);
+                    data[i + 1] = Math.min(255, data[i + 1] * 1.0 + 10);
+                    data[i + 2] = Math.min(255, data[i + 2] * 0.9 + 20);
+                }
+            }
+        }
+        
+        function applyIndustrialStyle(ctx, data, segments, width, height) {
+            // Industrial: Raw materials, exposed elements, urban edge
+            for (let i = 0; i < data.length; i += 4) {
+                const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                
+                // Enhance contrast and add metallic tones
+                if (brightness > 150) {
+                    // Concrete/metal surfaces
+                    data[i] = Math.min(255, data[i] * 0.8 + 40);
+                    data[i + 1] = Math.min(255, data[i + 1] * 0.8 + 40);
+                    data[i + 2] = Math.min(255, data[i + 2] * 0.9 + 45);
+                } else if (brightness < 80) {
+                    // Deep shadows, raw materials
+                    data[i] = Math.max(0, data[i] * 0.6 + 15);
+                    data[i + 1] = Math.max(0, data[i + 1] * 0.6 + 12);
+                    data[i + 2] = Math.max(0, data[i + 2] * 0.7 + 18);
+                } else {
+                    // Mid-tones with industrial character
+                    data[i] = Math.min(255, data[i] * 0.9 + 20);
+                    data[i + 1] = Math.min(255, data[i + 1] * 0.9 + 18);
+                    data[i + 2] = Math.min(255, data[i + 2] * 0.95 + 22);
+                }
+            }
+        }
+        
+        function addStyleElements(ctx, style, width, height) {
+            // Add subtle style-specific overlays and elements
+            ctx.globalCompositeOperation = 'overlay';
+            ctx.globalAlpha = 0.08;
+            
+            switch(style) {
+                case 'minimal':
+                    // Soft light overlay
+                    const minimalGradient = ctx.createRadialGradient(width/2, height/4, 0, width/2, height/4, width);
+                    minimalGradient.addColorStop(0, 'rgba(255,255,255,0.3)');
+                    minimalGradient.addColorStop(1, 'rgba(240,240,245,0.1)');
+                    ctx.fillStyle = minimalGradient;
+                    ctx.fillRect(0, 0, width, height);
+                    break;
+                    
+                case 'artdeco':
+                    // Geometric gold accents
+                    ctx.globalAlpha = 0.12;
+                    const goldGradient = ctx.createLinearGradient(0, 0, width, height);
+                    goldGradient.addColorStop(0, '#B8860B');
+                    goldGradient.addColorStop(0.5, '#FFD700');
+                    goldGradient.addColorStop(1, '#DAA520');
+                    ctx.fillStyle = goldGradient;
+                    ctx.fillRect(0, 0, width, height);
+                    break;
+                    
+                case 'bohemian':
+                    // Warm, artistic overlay
+                    ctx.globalAlpha = 0.1;
+                    const bohemianGradient = ctx.createRadialGradient(width*0.3, height*0.3, 0, width*0.7, height*0.7, Math.max(width, height));
+                    bohemianGradient.addColorStop(0, '#E67E22');
+                    bohemianGradient.addColorStop(0.6, '#D35400');
+                    bohemianGradient.addColorStop(1, '#C0392B');
+                    ctx.fillStyle = bohemianGradient;
+                    ctx.fillRect(0, 0, width, height);
+                    break;
+                    
+                case 'industrial':
+                    // Subtle metallic overlay
+                    ctx.globalAlpha = 0.06;
+                    ctx.fillStyle = '#34495E';
+                    ctx.fillRect(0, 0, width, height);
+                    break;
+            }
+            
+            // Reset composite operation
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.globalAlpha = 1;
+        }
+
+        // Initialize
+        checkTransformReady();
+    </script>
+</body>
+</html>
